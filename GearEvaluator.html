@@ -2280,9 +2280,10 @@ let skippedCount = 0;
 let heroNameById = {};
 // ===== HERO IMAGE: variables =====
 let heroCodeByName = {};
-const HERO_FACE_BASE = 'https://dearnees.github.io/face/';
+const B_IMG_HEROES_L = 'https://dearnees.github.io/heroes/retrato_horizontal/', B_IMG_HEROES_S = 'https://dearnees.github.io/heroes/retrato_cuadrado/';
 // '_l' = rectangular (222x89) | '_s' = circulo cuadrado (112x112)
 const HERO_FACE_SUFFIX = '_l';
+const HERO_FACE_BASE = HERO_FACE_SUFFIX === '_s' ? B_IMG_HEROES_S : B_IMG_HEROES_L;
 
 // ===== HERO DATA =====
 const HERO_DATA_URL = 'https://raw.githubusercontent.com/fribbels/Fribbels-Epic-7-Optimizer/main/data/cache/herodata.json';
@@ -5658,19 +5659,21 @@ const PLAN_SRC = document.currentScript ? document.currentScript.textContent : '
 
 // ── 1.1 Direcciones de datos e imágenes y claves del navegador ────
 
-const URL_DATA = 'https://dearnees.github.io/Heroes/Heroes.json';
+const URL_DATA = 'https://dearnees.github.io/heroes/heroes.json';
 
-const IMG = 'https://dearnees.github.io/face/',
+const IMG = 'https://dearnees.github.io/heroes/retrato_horizontal/',
+  IMG_S = 'https://dearnees.github.io/heroes/retrato_cuadrado/',
+  IMG_BORDE = 'https://dearnees.github.io/heroes/marco_retrato/icon_border_ss8_rta002.png',
   K_DATA = 'hplan_data_v2',
   K_STATE = 'hplan_state_v1';
 
 // Iconos de stats (carpeta "Iconos E7" del repo propio). Clave de la página -> nombre de archivo icon_stat_<x>.png
-const IMG_ICO = 'https://dearnees.github.io/Heroes/Iconos%20E7/icon_stat_';
+const IMG_ICO = 'https://dearnees.github.io/equipo/stats/icon_stat_';
 
 // --- ARTEFACTOS REALES (click derecho en un número) --- art.json = datos; artmap.json = enlace artefacto → imagen (lo genera ArtViewer.html)
-const URL_ART = 'https://dearnees.github.io/Heroes/art.json',
-  URL_MAP = 'https://dearnees.github.io/Heroes/artmap.json',
-  IMG_ART = 'https://dearnees.github.io/Heroes/',
+const URL_ART = 'https://dearnees.github.io/artefactos/artefactos.json',
+  URL_MAP = 'https://dearnees.github.io/artefactos/artefactos_imagenes.json',
+  IMG_ART = 'https://dearnees.github.io/artefactos/imagenes/',
   K_ART = 'hplan_art_v1';
 
 // Hero Library de Fribbels: enlace por nombre (solo abre su página, la app no le pide datos)
@@ -7490,7 +7493,7 @@ function render() {
     `<div class="hd"><div><div class="hn"><a class="bt" href="${libUrl(h)}" target="_blank" rel="noopener">Community builds ↗</a></div></div><div class="hq-wrap"><button type="button" class="hq" title="${HELP_TXT.join(' ')}">?</button><div class="hq-pop" hidden>${HELP_TXT.map(x => '<p>' + x + '</p>').join('')}</div></div></div>
   <div class="cols c4">
   <section class="pn"><h3>Stats and goals <span style="float:right;margin-top:-4px;text-transform:none"><button class="sm ${RI_ON ? 'on' : ''}" onclick="toggleRi()" title="What if everything left over (filler lines and leftover rolls) went to a stat you choose? Click to turn on / off">⇄ Reinvest leftovers</button> <button class="sm" onclick="clearGoals()">Clear goals</button></span></h3>
-    <div class="hero-id">${h.test ? '' : `<div class="hero-av"><img class="hf" src="${IMG}face%202/${h.c}_s.png" alt="" onerror="this.remove()"><img class="hb" src="${IMG}face%202/icon_border_ss8_rta002.png" alt="" onerror="this.remove()"></div>`}<div class="hi-name">${h.n}${S.code.includes('~') ? ' #' + S.code.split('~')[1] : ''}${isPend(h0) ? '<span class="pend">pendiente a revisar</span>' : ''}</div><div class="stars">${'★'.repeat(h.r)}</div>${RI_ON ? riOverHtml(RI) : ''}</div>
+    <div class="hero-id">${h.test ? '' : `<div class="hero-av"><img class="hf" src="${IMG_S}${h.c}_s.png" alt="" onerror="this.remove()"><img class="hb" src="${IMG_BORDE}" alt="" onerror="this.remove()"></div>`}<div class="hi-name">${h.n}${S.code.includes('~') ? ' #' + S.code.split('~')[1] : ''}${isPend(h0) ? '<span class="pend">pendiente a revisar</span>' : ''}</div><div class="stars">${'★'.repeat(h.r)}</div>${RI_ON ? riOverHtml(RI) : ''}</div>
     <div class="rows">${rows}</div>
     ${window.GEAR_STATS ? '' : '<div class="dim" style="font-size:12px;margin-top:8px;text-align:center">Con gear aún sin conectar: se muestra «—»</div>'}
     <div class="dim" id="pasteMsg" style="font-size:12px;margin-top:8px"></div>
@@ -7603,7 +7606,7 @@ function hbRowsHtml(codes) {
     const hh = D[hc(k)];
     if (!hh) return '';
     const nm = hbName(k);
-    return `<div class="hl-it${k == S.code ? ' sel' : ''}" data-h="${k}" title="${nm}"><div class="hl-t"><b>${nm}</b><span>${'★'.repeat(hh.r)} · ${n + 1}</span></div>${hh.test ? '' : `<img loading="lazy" src="${HERO_BAR_IMG === 's' ? IMG + 'face%202/' + hh.c + '_s.png' : IMG + hh.c + '_l.png'}" alt="" onerror="this.remove()">`}</div>`;
+    return `<div class="hl-it${k == S.code ? ' sel' : ''}" data-h="${k}" title="${nm}"><div class="hl-t"><b>${nm}</b><span>${'★'.repeat(hh.r)} · ${n + 1}</span></div>${hh.test ? '' : `<img loading="lazy" src="${HERO_BAR_IMG === 's' ? IMG_S + hh.c + '_s.png' : IMG + hh.c + '_l.png'}" alt="" onerror="this.remove()">`}</div>`;
   }).join('');
 }
 function hbCountTxt(codes) {
